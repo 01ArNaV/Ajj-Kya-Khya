@@ -1,618 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aaj_Kya_Khaya.io</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Poppins', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-
-    body {
-      background: linear-gradient(180deg, #FDFBF7 0%, #FBF5EA 100%);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      color: #362216;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 440px;
-      min-height: 100vh;
-      padding: 28px 22px 28px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    /* Header */
-    .header {
-      width: 100%;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      flex-shrink: 0;
-    }
-
-    .app-title {
-      color: #362216;
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-      line-height: 1.2;
-    }
-
-    .floral-divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin: 10px auto 10px;
-      width: 88%;
-    }
-
-    .floral-line {
-      flex: 1;
-      height: 1.2px;
-      background: linear-gradient(90deg, transparent, #D7C3A8, #C9B08E);
-    }
-
-    .floral-line.right {
-      background: linear-gradient(90deg, #C9B08E, #D7C3A8, transparent);
-    }
-
-    .subtitle {
-      color: #6B5344;
-      font-size: 0.92rem;
-      font-weight: 500;
-      letter-spacing: 0.1px;
-    }
-
-    /* Login Screen */
-    #login-screen {
-      width: 100%;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 4px;
-    }
-
-    .hero-illustration {
-      width: 100%;
-      max-width: 270px;
-      margin: 4px auto 10px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-illustration svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .login-card {
-      width: 100%;
-      background: #FFFDF9;
-      border: 1px solid #F0E6D8;
-      border-radius: 22px;
-      padding: 26px 22px 24px;
-      box-shadow: 0 12px 32px rgba(92, 60, 36, 0.08), 0 2px 8px rgba(92, 60, 36, 0.04);
-    }
-
-    .card-welcome {
-      text-align: center;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #2F1D13;
-      margin-bottom: 4px;
-    }
-
-    .card-sub {
-      text-align: center;
-      font-size: 0.93rem;
-      color: #6E5849;
-      margin-bottom: 20px;
-    }
-
-    .input-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #3A2519;
-      margin-bottom: 8px;
-    }
-
-    .input-label svg {
-      width: 17px;
-      height: 17px;
-      color: #B46A46;
-    }
-
-    .username-input {
-      width: 100%;
-      padding: 13px 15px;
-      font-size: 0.98rem;
-      color: #2F1D13;
-      background: #FFFFFF;
-      border: 1.5px solid #DDD2C4;
-      border-radius: 12px;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .username-input::placeholder {
-      color: #9A8B7E;
-    }
-
-    .username-input:focus {
-      border-color: #D25D34;
-      box-shadow: 0 0 0 3px rgba(210, 93, 52, 0.14);
-    }
-
-    .enter-btn {
-      width: 100%;
-      margin-top: 18px;
-      padding: 13px 20px;
-      background: linear-gradient(180deg, #DC663B 0%, #CB542B 100%);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(203, 84, 43, 0.26);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .enter-btn:active {
-      transform: scale(0.98);
-    }
-
-    .error-msg {
-      margin-top: 12px;
-      color: #B42318;
-      background: #FEE4E2;
-      border: 1px solid #FECDCA;
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      display: none;
-      text-align: center;
-    }
-
-    .footer-note {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: #7D6758;
-    }
-
-    /* Main Screen (Cook & Family View) */
-    #main-screen {
-      width: 100%;
-      display: none;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #362216;
-    }
-
-    .greeting-text {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .small-btn {
-      background: #F2E7D8;
-      color: #4A3224;
-      border: 1px solid #E3D3BE;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .date-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: #FFFDF9;
-      border: 1px solid #EADCCB;
-      padding: 11px 15px;
-      border-radius: 14px;
-      color: #3A2519;
-      font-weight: 600;
-      box-shadow: 0 3px 10px rgba(92, 60, 36, 0.04);
-    }
-
-    .date-bar input[type="date"] {
-      border: 1.5px solid #DDD2C4;
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      background: #FFFFFF;
-      color: #362216;
-      outline: none;
-    }
-
-    .status-text {
-      font-size: 0.85rem;
-      color: #7D6758;
-      text-align: center;
-      min-height: 18px;
-    }
-
-    .meal-card {
-      background: #FFFDF9;
-      border: 1px solid #EADCCB;
-      border-radius: 18px;
-      padding: 15px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      box-shadow: 0 4px 14px rgba(92, 60, 36, 0.05);
-    }
-
-    .meal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .meal-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: #362216;
-    }
-
-    .saved-badge {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #15803d;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .saved-badge.show {
-      opacity: 1;
-    }
-
-    .meal-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .meal-input-row input {
-      flex: 1;
-      min-width: 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #DDD2C4;
-      background: #FFFFFF;
-      font-size: 0.95rem;
-      color: #362216;
-      outline: none;
-    }
-
-    .meal-input-row input:focus {
-      border-color: #D25D34;
-    }
-
-    .save-btn {
-      background: linear-gradient(180deg, #DC663B 0%, #CB542B 100%);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 10px;
-      padding: 0 16px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .save-btn:disabled {
-      opacity: 0.55;
-    }
-
-    .meal-display {
-      background: #FBF7F0;
-      border: 1px solid #EFE4D4;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      color: #362216;
-      min-height: 44px;
-    }
-
-    .meal-display.empty {
-      color: #9A8B7E;
-      font-style: italic;
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Aaj_Kya_Khaya.io</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins','Noto Sans Devanagari',sans-serif}
+body{background:linear-gradient(180deg,#FDFBF7 0%,#FBF5EA 100%);min-height:100vh;display:flex;justify-content:center;color:#362216}
+.app{width:100%;max-width:440px;min-height:100vh;padding:26px 20px;display:flex;flex-direction:column;align-items:center}
+.header{width:100%;text-align:center;margin-bottom:12px}
+.brand{display:flex;align-items:center;justify-content:center;gap:10px}
+.title{font-size:1.85rem;font-weight:700;letter-spacing:-.3px}
+.div-row{display:flex;align-items:center;gap:10px;margin:10px auto;width:88%}
+.line{flex:1;height:1.2px;background:linear-gradient(90deg,transparent,#C9B08E)}
+.line.r{background:linear-gradient(90deg,#C9B08E,transparent)}
+.sub{color:#6B5344;font-size:.92rem;font-weight:500}
+#login-screen{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.hero{width:100%;max-width:255px;margin:4px auto 8px}
+.card{width:100%;background:#FFFDF9;border:1px solid #F0E6D8;border-radius:22px;padding:24px 20px;box-shadow:0 12px 30px rgba(92,60,36,.08)}
+.card h2{text-align:center;font-size:1.35rem;color:#2F1D13;margin-bottom:4px}
+.card p{text-align:center;font-size:.92rem;color:#6E5849;margin-bottom:18px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.92rem;font-weight:600;margin-bottom:7px}
+.inp{width:100%;padding:12px 14px;font-size:.98rem;color:#2F1D13;background:#fff;border:1.5px solid #DDD2C4;border-radius:12px;outline:none}
+.inp:focus{border-color:#D25D34;box-shadow:0 0 0 3px rgba(210,93,52,.14)}
+.btn{width:100%;margin-top:16px;padding:13px;background:linear-gradient(180deg,#DC663B,#CB542B);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(203,84,43,.25)}
+.btn:active{transform:scale(.98)}
+.err{margin-top:12px;color:#B42318;background:#FEE4E2;border:1px solid #FECDCA;padding:8px 12px;border-radius:10px;font-size:.85rem;display:none;text-align:center}
+.foot{margin-top:20px;text-align:center;font-size:.82rem;color:#7D6758}
+#main-screen{width:100%;display:none;flex-direction:column;gap:14px;margin-top:8px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.greet{font-size:1.05rem;font-weight:700}
+.acts{display:flex;gap:8px}
+.sbtn{background:#F2E7D8;color:#4A3224;border:1px solid #E3D3BE;padding:6px 13px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer}
+.dbar{display:flex;align-items:center;justify-content:space-between;background:#FFFDF9;border:1px solid #EADCCB;padding:10px 14px;border-radius:14px;font-weight:600}
+.dbar input{border:1.5px solid #DDD2C4;border-radius:8px;padding:5px 9px;font-weight:600;font-size:.9rem;background:#fff;color:#362216}
+.stat{font-size:.85rem;color:#7D6758;text-align:center;min-height:18px}
+.mcard{background:#FFFDF9;border:1px solid #EADCCB;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 12px rgba(92,60,36,.05)}
+.mhead{display:flex;justify-content:space-between;align-items:center}
+.mtitle{font-size:1.02rem;font-weight:700}
+.badge{font-size:.8rem;font-weight:600;color:#15803d;opacity:0;transition:opacity .2s}
+.badge.show{opacity:1}
+.mrow{display:flex;gap:8px}
+.mrow input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1.5px solid #DDD2C4;background:#fff;font-size:.95rem;outline:none}
+.mrow input:focus{border-color:#D25D34}
+.save{background:linear-gradient(180deg,#DC663B,#CB542B);color:#fff;border:none;border-radius:10px;padding:0 16px;font-weight:600;font-size:.9rem;cursor:pointer}
+.save:disabled{opacity:.55}
+.mdisp{background:#FBF7F0;border:1px solid #EFE4D4;padding:12px;border-radius:10px;font-size:.95rem;min-height:44px}
+.mdisp.empty{color:#9A8B7E;font-style:italic}
+</style>
 </head>
 <body>
-  <div class="app-container">
-    <!-- Top Branding -->
-    <header class="header">
-      <div class="brand-row">
-        <!-- Mini Steaming Bowl SVG -->
-        <svg class="brand-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M24 16C24 13 26 12 26 9" stroke="#C7A683" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M32 15C32 12 34 11 34 8" stroke="#C7A683" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M40 16C40 13 42 12 42 9" stroke="#C7A683" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M38 30L50 18C51.5 16.5 54 17.5 53 19.5L43 32" fill="#D9D3CC" stroke="#5A3926" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse cx="30" cy="33" rx="18" ry="6" fill="#F6E5BE" stroke="#5A3926" stroke-width="2.4"/>
-          <path d="M12 33C12 45 20 52 30 52C40 52 48 45 48 33" fill="#DE8349" stroke="#5A3926" stroke-width="2.4"/>
-          <path d="M22 51H38" stroke="#5A3926" stroke-width="2.6" stroke-linecap="round"/>
-        </svg>
-        <h1 class="app-title">Aaj_Kya_Khaya.io</h1>
+<div class="app">
+  <header class="header">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 64 64" fill="none"><path d="M24 16c0-3 2-4 2-7M32 15c0-3 2-4 2-7M40 16c0-3 2-4 2-7" stroke="#C7A683" stroke-width="2.2" stroke-linecap="round"/><path d="M38 30l12-12c1.5-1.5 4-.5 3 1.5L43 32" fill="#D9D3CC" stroke="#5A3926" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="30" cy="33" rx="18" ry="6" fill="#F6E5BE" stroke="#5A3926" stroke-width="2.4"/><path d="M12 33c0 12 8 19 18 19s18-7 18-19" fill="#DE8349" stroke="#5A3926" stroke-width="2.4"/><path d="M22 51h16" stroke="#5A3926" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <h1 class="title">Aaj_Kya_Khaya.io</h1>
+    </div>
+    <div class="div-row">
+      <span class="line"></span>
+      <svg width="88" height="18" viewBox="0 0 96 20" fill="none"><path d="M6 12c8 0 16-2 24-2M90 12c-8 0-16-2-24-2" stroke="#C2A378" stroke-width="1.5" stroke-linecap="round"/><ellipse cx="15" cy="7" rx="4.5" ry="2" transform="rotate(-25 15 7)" fill="#C9AD82"/><ellipse cx="23" cy="6.5" rx="4.5" ry="2" transform="rotate(-20 23 6.5)" fill="#C9AD82"/><ellipse cx="81" cy="7" rx="4.5" ry="2" transform="rotate(25 81 7)" fill="#C9AD82"/><ellipse cx="73" cy="6.5" rx="4.5" ry="2" transform="rotate(20 73 6.5)" fill="#C9AD82"/><circle cx="48" cy="10" r="2.2" fill="#F5C77E"/><circle cx="48" cy="5.8" r="2.3" fill="#D9744A"/><circle cx="48" cy="14.2" r="2.3" fill="#D9744A"/><circle cx="43.8" cy="10" r="2.3" fill="#D9744A"/><circle cx="52.2" cy="10" r="2.3" fill="#D9744A"/></svg>
+      <span class="line r"></span>
+    </div>
+    <p class="sub">Your Daily Meal Diary &bull; आज क्या खाया?</p>
+  </header>
+
+  <section id="login-screen">
+    <div class="hero">
+      <svg viewBox="0 0 320 220" fill="none" style="width:100%;height:auto;display:block">
+        <path d="M98 168c-24 0-41-14-44-34-20-5-30-24-26-44s24-32 44-30c8-22 32-34 56-26 16-18 48-20 70-4 22-8 50 4 58 26 24 2 40 24 34 48 8 22-8 48-32 54-10 20-38 28-60 18-18 14-48 14-66 0-12 4-24 0-34-8z" fill="#FFF4E4" stroke="#B67855" stroke-width="3"/>
+        <circle cx="114" cy="194" r="9.5" fill="#FFF4E4" stroke="#B67855" stroke-width="2.5"/><circle cx="96" cy="210" r="5" fill="#FFF4E4" stroke="#B67855" stroke-width="2.2"/>
+        <path d="M148 70c-3-8 4-14 1-24M161 66c-3-10 5-16 1-26M174 70c-3-8 4-14 1-23" stroke="#DEC2A4" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M238 72c8 0 10 6 9 12s-7 8-11 7" stroke="#6E452C" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M196 66h42l-4 30c-1 6-8 10-17 10s-16-4-17-10l-4-30z" fill="#F6E5D0" stroke="#6E452C" stroke-width="2.4"/>
+        <ellipse cx="217" cy="66" rx="21" ry="6.5" fill="#FBF2E6" stroke="#6E452C" stroke-width="2.4"/><ellipse cx="217" cy="67" rx="16" ry="4" fill="#D68C4E"/>
+        <path d="M116 104c0 29 19 45 44 45s44-16 44-45z" fill="#F7EBD9" stroke="#6E452C" stroke-width="2.6"/><path d="M140 149h40" stroke="#6E452C" stroke-width="2.8" stroke-linecap="round"/>
+        <ellipse cx="160" cy="104" rx="44" ry="15" fill="#FFF7EB" stroke="#6E452C" stroke-width="2.6"/><ellipse cx="160" cy="105" rx="38" ry="11.5" fill="#F2AE43"/>
+        <circle cx="144" cy="106" r="3" fill="#D95E32"/><circle cx="176" cy="107" r="3" fill="#D95E32"/><path d="M160 107c-6-5-5-11 1-10 3-4 9-1 6 5 5 0 4 6-3 6z" fill="#5D9B50" stroke="#3F6E35" stroke-width="1.4"/>
+        <ellipse cx="104" cy="142" rx="36" ry="16" fill="#D6D2CE" stroke="#6E452C" stroke-width="2.4"/><path d="M98 146c0-10 8-14 17-14s15 5 15 14c-9 3-23 3-32 0z" fill="#FFFDF8" stroke="#8C7B6B" stroke-width="1.6"/>
+        <ellipse cx="86" cy="139" rx="9" ry="5" fill="#FFFDF8" stroke="#6E452C" stroke-width="1.6"/><ellipse cx="99" cy="131" rx="8" ry="4.5" fill="#E59843" stroke="#6E452C" stroke-width="1.6"/>
+        <path d="M188 156l32-30" stroke="#6E452C" stroke-width="7" stroke-linecap="round"/><path d="M188 156l32-30" stroke="#D8D4D0" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="227" cy="119" rx="11" ry="7.5" transform="rotate(-40 227 119)" fill="#E3DFDB" stroke="#6E452C" stroke-width="2.2"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h2>Welcome!</h2>
+      <p>Let's track your meals!</p>
+      <form id="login-form">
+        <label class="lbl" for="username-input">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B46A46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Username
+        </label>
+        <input type="text" id="username-input" class="inp" placeholder="Enter your username..." autocomplete="off" autocapitalize="none"/>
+        <button type="submit" class="btn">Enter &rarr;</button>
+        <p class="err" id="error-msg">Username not recognized. Try again.</p>
+      </form>
+    </div>
+    <p class="foot">Quick login for Mataji &amp; family &bull; Powered by love</p>
+  </section>
+
+  <section id="main-screen">
+    <div class="top">
+      <span class="greet" id="greeting-text">Namaste!</span>
+      <div class="acts">
+        <button type="button" class="sbtn" id="refresh-btn">Refresh</button>
+        <button type="button" class="sbtn" id="logout-btn">Logout</button>
       </div>
+    </div>
+    <div class="dbar"><span>Date:</span><input type="date" id="date-picker"/></div>
+    <div class="stat" id="status-text"></div>
+    <div id="meals-container" style="display:flex;flex-direction:column;gap:12px"></div>
+  </section>
+</div>
 
-      <!-- Floral Divider -->
-      <div class="floral-divider">
-        <span class="floral-line"></span>
-        <svg width="96" height="20" viewBox="0 0 96 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Left leaves -->
-          <path d="M6 12C14 12 22 10 30 10" stroke="#C2A378" stroke-width="1.5" stroke-linecap="round"/>
-          <ellipse cx="14" cy="7" rx="4.5" ry="2.2" transform="rotate(-25 14 7)" fill="#C9AD82"/>
-          <ellipse cx="23" cy="6.5" rx="4.5" ry="2.2" transform="rotate(-20 23 6.5)" fill="#C9AD82"/>
-          <ellipse cx="18" cy="14" rx="4" ry="2" transform="rotate(20 18 14)" fill="#C9AD82"/>
-          <!-- Center flower -->
-          <circle cx="48" cy="10" r="2.2" fill="#F5C77E"/>
-          <circle cx="48" cy="5.8" r="2.3" fill="#D9744A"/>
-          <circle cx="48" cy="14.2" r="2.3" fill="#D9744A"/>
-          <circle cx="43.8" cy="10" r="2.3" fill="#D9744A"/>
-          <circle cx="52.2" cy="10" r="2.3" fill="#D9744A"/>
-          <!-- Right leaves -->
-          <path d="M90 12C82 12 74 10 66 10" stroke="#C2A378" stroke-width="1.5" stroke-linecap="round"/>
-          <ellipse cx="82" cy="7" rx="4.5" ry="2.2" transform="rotate(25 82 7)" fill="#C9AD82"/>
-          <ellipse cx="73" cy="6.5" rx="4.5" ry="2.2" transform="rotate(20 73 6.5)" fill="#C9AD82"/>
-          <ellipse cx="78" cy="14" rx="4" ry="2" transform="rotate(-20 78 14)" fill="#C9AD82"/>
-        </svg>
-        <span class="floral-line right"></span>
-      </div>
+<script>
+const API="https://vkqgttusplolvkjbjvwr.supabase.co/rest/v1/meals";
+const KEY="sb_publishable_b4ZKRpuj1bbD-Uj_qnIIHw_EVtH06La";
+const USERS={"kamal bhaiya":{role:"cook",name:"Kamal Bhaiya"},"mataji":{role:"viewer",name:"Mataji"},"pitaji":{role:"viewer",name:"PitaJi"},"admin":{role:"cook",name:"Admin"}};
+const MEALS=[{k:"morning",l:"Morning"},{k:"afternoon",l:"Afternoon"},{k:"evening",l:"Evening"},{k:"dinner",l:"Dinner"}];
+const $=id=>document.getElementById(id);
+let user=null,day={morning:"",afternoon:"",evening:"",dinner:""};
 
-      <p class="subtitle">Your Daily Meal Diary &bull; आज क्या खाया?</p>
-    </header>
+function today(){const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().split("T")[0]}
 
-    <!-- LOGIN SCREEN -->
-    <section id="login-screen">
-      <!-- Cozy Food Thought Cloud Illustration -->
-      <div class="hero-illustration">
-        <svg viewBox="0 0 320 225" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Sparkles -->
-          <path d="M46 54L48.5 60L54.5 62.5L48.5 65L46 71L43.5 65L37.5 62.5L43.5 60L46 54Z" fill="#E8C27A"/>
-          <path d="M276 42L277.8 46.2L282 48L277.8 49.8L276 54L274.2 49.8L270 48L274.2 46.2L276 42Z" fill="#DF9C76"/>
-          <path d="M278 142L280.2 147L285.2 149.2L280.2 151.4L278 156.4L275.8 151.4L270.8 149.2L275.8 147L278 142Z" fill="#E8C27A"/>
-          <path d="M36 132L37.5 135.5L41 137L37.5 138.5L36 142L34.5 138.5L31 137L34.5 135.5L36 132Z" fill="#DF9C76"/>
+async function loadMeals(){
+  $("status-text").textContent="Loading meals...";
+  try{
+    const r=await fetch(`${API}?date=eq.${encodeURIComponent($("date-picker").value)}&select=*`,{headers:{apikey:KEY,Accept:"application/json"}});
+    if(!r.ok)throw new Error(await r.text());
+    const d=(await r.json())[0]||{};
+    $("status-text").textContent="";
+    day={morning:d.morning||"",afternoon:d.afternoon||"",evening:d.evening||"",dinner:d.dinner||""};
+    render();
+  }catch(e){$("status-text").textContent="Could not load: "+e.message}
+}
 
-          <!-- Thought Bubble Cloud -->
-          <path d="M98 170C74 170 57 156 54 136C34 131 24 112 28 92C32 72 52 60 72 62C80 40 104 28 128 36C144 18 176 16 198 32C220 24 248 36 256 58C280 60 296 82 290 106C298 128 282 154 258 160C248 180 220 188 198 178C180 192 150 192 132 178C120 182 108 178 98 170Z" fill="#FFF4E4" stroke="#B67855" stroke-width="3"/>
-          <!-- Thought dots -->
-          <circle cx="114" cy="196" r="10" fill="#FFF4E4" stroke="#B67855" stroke-width="2.6"/>
-          <circle cx="96" cy="212" r="5.5" fill="#FFF4E4" stroke="#B67855" stroke-width="2.4"/>
+async function saveMeal(k,v,btn,badge){
+  btn.disabled=true;btn.textContent="...";
+  day[k]=v.trim();
+  try{
+    const r=await fetch(`${API}?on_conflict=date`,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"resolution=merge-duplicates"},body:JSON.stringify({date:$("date-picker").value,...day,updated_at:new Date().toISOString()})});
+    if(!r.ok)throw new Error(await r.text());
+    $("status-text").textContent="";
+    badge.classList.add("show");setTimeout(()=>badge.classList.remove("show"),1800);
+  }catch(e){$("status-text").textContent="Save failed: "+e.message}
+  finally{btn.disabled=false;btn.textContent="Save"}
+}
 
-          <!-- Steam lines -->
-          <path d="M148 72C145 64 152 58 149 48" stroke="#DEC2A4" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M161 68C158 58 166 52 162 42" stroke="#DEC2A4" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M174 72C171 64 178 58 175 49" stroke="#DEC2A4" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M214 55C212 49 217 45 215 38" stroke="#DEC2A4" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M223 54C221 48 226 44 224 37" stroke="#DEC2A4" stroke-width="2.2" stroke-linecap="round"/>
-
-          <!-- Chai Cup -->
-          <path d="M238 74C246 74 248 80 247 86C246 92 240 94 236 93" stroke="#6E452C" stroke-width="2.6" stroke-linecap="round"/>
-          <path d="M196 68H238L234 98C233 104 226 108 217 108C208 108 201 104 200 98L196 68Z" fill="#F6E5D0" stroke="#6E452C" stroke-width="2.4" stroke-linejoin="round"/>
-          <ellipse cx="217" cy="68" rx="21" ry="6.5" fill="#FBF2E6" stroke="#6E452C" stroke-width="2.4"/>
-          <ellipse cx="217" cy="69" rx="16" ry="4" fill="#D68C4E"/>
-
-          <!-- Star Anise Spice -->
-          <g transform="translate(94, 72)">
-            <path d="M10 0L12.5 7L19 5L14 10.5L19 16L12.5 14L10 21L7.5 14L1 16L6 10.5L1 5L7.5 7Z" fill="#9E5734" stroke="#5A321D" stroke-width="1.4" stroke-linejoin="round"/>
-            <circle cx="10" cy="10.5" r="2" fill="#E6B27A"/>
-          </g>
-
-          <!-- Main Curry/Dal Bowl -->
-          <path d="M116 106C116 135 135 151 160 151C185 151 204 135 204 106Z" fill="#F7EBD9" stroke="#6E452C" stroke-width="2.6"/>
-          <path d="M140 151H180" stroke="#6E452C" stroke-width="2.8" stroke-linecap="round"/>
-          <ellipse cx="160" cy="106" rx="44" ry="15" fill="#FFF7EB" stroke="#6E452C" stroke-width="2.6"/>
-          <ellipse cx="160" cy="107" rx="38" ry="11.5" fill="#F2AE43"/>
-          <!-- Garnish inside bowl -->
-          <circle cx="144" cy="108" r="3" fill="#D95E32"/>
-          <circle cx="176" cy="109" r="3.2" fill="#D95E32"/>
-          <path d="M160 109C154 104 155 98 161 99C164 95 170 98 167 104C172 104 171 110 164 110Z" fill="#5D9B50" stroke="#3F6E35" stroke-width="1.4"/>
-
-          <!-- Small Side Thali (Rice & Katoris) -->
-          <ellipse cx="104" cy="144" rx="36" ry="16" fill="#D6D2CE" stroke="#6E452C" stroke-width="2.4"/>
-          <ellipse cx="104" cy="142" rx="30" ry="12" fill="#E8E4E0"/>
-          <!-- Rice mound -->
-          <path d="M98 148C98 138 106 134 115 134C124 134 130 139 130 148C121 151 107 151 98 148Z" fill="#FFFDF8" stroke="#8C7B6B" stroke-width="1.6"/>
-          <!-- Katori 1 -->
-          <ellipse cx="86" cy="141" rx="9" ry="5" fill="#FFFDF8" stroke="#6E452C" stroke-width="1.6"/>
-          <!-- Katori 2 -->
-          <ellipse cx="99" cy="133" rx="8" ry="4.5" fill="#E59843" stroke="#6E452C" stroke-width="1.6"/>
-
-          <!-- Metal Spoon -->
-          <path d="M188 158L220 128" stroke="#6E452C" stroke-width="7" stroke-linecap="round"/>
-          <path d="M188 158L220 128" stroke="#D8D4D0" stroke-width="3.6" stroke-linecap="round"/>
-          <ellipse cx="227" cy="121" rx="11" ry="7.5" transform="rotate(-40 227 121)" fill="#E3DFDB" stroke="#6E452C" stroke-width="2.2"/>
-        </svg>
-      </div>
-
-      <!-- Floating Login Card -->
-      <div class="login-card">
-        <h2 class="card-welcome">Welcome!</h2>
-        <p class="card-sub">Let's track your meals!</p>
-
-        <form id="login-form">
-          <label class="input-label" for="username-input">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            Username
-          </label>
-          <input
-            type="text"
-            id="username-input"
-            class="username-input"
-            placeholder="Enter your username..."
-            autocomplete="off"
-            autocapitalize="none"
-          />
-
-          <button type="submit" class="enter-btn" id="login-btn">Enter &rarr;</button>
-          <p class="error-msg" id="error-msg">Username not recognized. Try again.</p>
-        </form>
-      </div>
-
-      <p class="footer-note">Quick login for Mataji &amp; family &bull; Powered by love</p>
-    </section>
-
-    <!-- MAIN SCREEN (Cook & Family View) -->
-    <section id="main-screen">
-      <div class="top-bar">
-        <span class="greeting-text" id="greeting-text">Namaste!</span>
-        <div class="top-actions">
-          <button type="button" class="small-btn" id="refresh-btn">Refresh</button>
-          <button type="button" class="small-btn" id="logout-btn">Logout</button>
-        </div>
-      </div>
-
-      <div class="date-bar">
-        <span>Date:</span>
-        <input type="date" id="date-picker" />
-      </div>
-
-      <div class="status-text" id="status-text"></div>
-      <div id="meals-container" style="display:flex; flex-direction:column; gap:12px;"></div>
-    </section>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://vkqgttusplolvkjbjvwr.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_b4ZKRpuj1bbD-Uj_qnIIHw_EVtH06La";
-    const API_BASE = SUPABASE_URL + "/rest/v1/meals";
-
-    const memoryStore = {};
-    function safeGet(key) {
-      try { return localStorage.getItem(key); } catch (e) { return memoryStore[key] || null; }
+function render(){
+  const c=$("meals-container");c.innerHTML="";
+  MEALS.forEach(m=>{
+    const card=document.createElement("div");card.className="mcard";
+    const t=day[m.k]||"";
+    if(user.role==="cook"){
+      card.innerHTML=`<div class="mhead"><span class="mtitle">${m.l}</span><span class="badge">Saved ✓</span></div><div class="mrow"><input type="text" placeholder="What was prepared?"/><button type="button" class="save">Save</button></div>`;
+      const inp=card.querySelector("input"),btn=card.querySelector(".save"),bdg=card.querySelector(".badge");
+      inp.value=t;btn.onclick=()=>saveMeal(m.k,inp.value,btn,bdg);
+    }else{
+      card.innerHTML=`<div class="mhead"><span class="mtitle">${m.l}</span></div><div class="mdisp ${t?"":"empty"}"></div>`;
+      card.querySelector(".mdisp").textContent=t||"Not updated yet";
     }
-    function safeSet(key, val) {
-      try { localStorage.setItem(key, val); } catch (e) { memoryStore[key] = val; }
-    }
-    function safeRemove(key) {
-      try { localStorage.removeItem(key); } catch (e) { delete memoryStore[key]; }
-    }
+    c.appendChild(card);
+  });
+}
 
-    const ALLOWED_USERS = {
-      "kamal bhaiya": { role: "cook",   name: "Kamal Bhaiya" },
-      "mataji":       { role: "viewer", name: "Mataji" },
-      "pitaji":       { role: "viewer", name: "PitaJi" },
-      "admin":        { role: "cook",   name: "Admin" }
-    };
+function openApp(k){
+  user=USERS[k];try{localStorage.setItem("aaj_kya_khaya_user",k)}catch(e){}
+  $("greeting-text").textContent=`Namaste, ${user.name}!`;
+  $("date-picker").value=today();
+  $("login-screen").style.display="none";$("main-screen").style.display="flex";
+  loadMeals();
+}
 
-    const MEALS = [
-      { key: "morning",   label: "Morning" },
-      { key: "afternoon", label: "Afternoon" },
-      { key: "evening",   label: "Evening" },
-      { key: "dinner",    label: "Dinner" }
-    ];
+$("login-form").onsubmit=e=>{
+  e.preventDefault();
+  const v=$("username-input").value.trim().toLowerCase().replace(/\s+/g," ");
+  if(USERS[v]){$("error-msg").style.display="none";openApp(v)}
+  else{$("error-msg").style.display="block"}
+};
+$("logout-btn").onclick=()=>{try{localStorage.removeItem("aaj_kya_khaya_user")}catch(e){}user=null;$("username-input").value="";$("main-screen").style.display="none";$("login-screen").style.display="flex"};
+$("refresh-btn").onclick=loadMeals;
+$("date-picker").onchange=loadMeals;
+try{const s=localStorage.getItem("aaj_kya_khaya_user");if(s&&USERS[s])openApp(s)}catch(e){}
+</script>
+</body>
+</html>
 
-    const loginScreen = document.getElementById("login-screen");
-    const mainScreen = document.getElementById("main-screen");
-    const loginForm = document.getElementById("login-form");
-    const usernameInput = document.getElementById("username-input");
-    const errorMsg = document.getElementById("error-msg");
-    const logoutBtn = document.getElementById("logout-btn");
-    const refreshBtn = document.getElementById("refresh-btn");
-    const greetingText = document.getElementById("greeting-text");
-    const datePicker = document.getElementById("date-picker");
-    const statusText = document.getElementById("status-text");
-    const mealsContainer = document.getElementById("meals-container");
-
-    let currentUser = null;
-    let currentDayData = { morning: "", afternoon: "", evening: "", dinner: "" };
-
-    function getTodayString() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset() * 60000;
-      return new Date(now - offset).toISOString().split("T")[0];
-    }
-
-    async function loadMeals() {
-      const selectedDate = datePicker.value;
-      statusText.textContent = "Loading meals...";
-
-      try {
-        const res = await fetch(`${API_BASE}?date=eq.${encodeURIComponent(selectedDate)}&select=*`, {
-          method: "GET",
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "Accept": "application/json"
-          }
-        });
-
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(errText || `HTTP ${res.status}`);
-        }
-
-        const rows = await res.json();
-        const data = rows[0] || {};
-
-        statusText.textContent = "";
-        currentDayData = {
-          morning:   data.morning   || "",
-          afternoon: data.afternoon || "",
-          evening:   data.evening   || "",
-          dinner:    data.dinner    || ""
-        };
-        renderMeals();
-      } catch (err) {
-        statusText.textContent = "Could not load: " + err.message;
-        console.error(err);
-      }
-    }
-
-    async function saveMeal(dateStr, mealKey, value, btnEl, badgeEl) {
-      btnEl.disabled = true;
-      btnEl.textContent = "...";
-
-      currentDayData[mealKey] = value.trim();
-
-      const pay
